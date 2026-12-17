@@ -144,6 +144,26 @@ def cv_folds(y: np.ndarray) -> list:
     return list(skf.split(np.zeros((y.size, 1)), y))
 
 
+def group_cv_folds(y: np.ndarray, groups) -> list:
+    """Grouped variant of cv_folds for the Access-2026-56293 re-analysis (cv_folds and the
+    `cv` protocol are unchanged): StratifiedGroupKFold(5, shuffle=True, random_state=42), so
+    all answers to one question fall in the same fold. Raises with fewer than 5 groups or a
+    class with fewer than 5 members; a held-out fold may still miss a class when the groups
+    are few, which callers must handle (macro-F1 then scores that fold with F1 = 0)."""
+    from sklearn.model_selection import StratifiedGroupKFold
+    y = np.asarray(y)
+    groups = np.asarray(list(groups))
+    if groups.shape[0] != y.size:
+        raise ValueError(f"groups and y differ in length: {groups.shape[0]} vs {y.size}")
+    counts = np.bincount(y, minlength=2)
+    n_groups = len(set(groups.tolist()))
+    if counts.min() < N_SPLITS or n_groups < N_SPLITS:
+        raise ValueError(f"grouped {N_SPLITS}-fold CV needs >= {N_SPLITS} examples per class and >= {N_SPLITS} "
+                         f"groups, got n={counts[0]}, y={counts[1]}, groups={n_groups}")
+    sgkf = StratifiedGroupKFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
+    return list(sgkf.split(np.zeros((y.size, 1)), y, groups))
+
+
 def macro_f1(y_true, y_pred) -> float:
     """The official task metric, with metrics.scores' definitions."""
     return metrics.scores([int(v) for v in y_true], ["y" if v == 1 else "n" for v in y_pred])["macro_f1"]

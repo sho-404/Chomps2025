@@ -1,0 +1,7 @@
+lang,split_a,split_b,shared_title_question,shared_question_text,shared_papers,shared_paper_titles
+english,train,validation,0,0,0,
+english,train,test,0,0,0,
+english,validation,test,0,0,0,
+spanish,train,validation,0,0,5,Mind Your Outliers! Investigating the Negative Impact of Outliers on Active Learning for Visual Question Answering | MultiPICo: Multilingual Perspectivist Irony Corpus | Question-Answering in a Low-resourced Language: Benchmark Dataset and Models for Tigrinya | Steering Llama 2 via Contrastive Activation Addition | UScore: An Effective Approach to Fully Unsupervised Evaluation Metrics for Machine Translation
+spanish,train,test,0,0,2,Resolving Indirect Referring Expressions for Entity Selection | Weaker Than You Think: A Critical Look at Weakly Supervised Learning
+spanish,validation,test,0,0,3,"ApplicaAI at SemEval-2020 Task 11: On RoBERTa-CRF, Span CLS and Whether Self-Training Helps Them | Don’t Generate, Discriminate: A Proposal for Grounding Language Models to Real-World Environments | Faithful Low-Resource Data-to-Text Generation through Cycle Training"

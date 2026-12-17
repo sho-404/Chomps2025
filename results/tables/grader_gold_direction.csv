@@ -1,0 +1,3 @@
+lang,condition,n,sufficient,disagree,gold_n_graded_incorrect,gold_y_graded_correct,pct_gold_n_graded_incorrect
+english,pseudo_rag,240,240,8,6,2,75.0
+spanish,pseudo_rag,240,226,58,42,16,72.4

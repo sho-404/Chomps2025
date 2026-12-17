@@ -150,6 +150,93 @@ def paired_bootstrap_diff(gold, pred_a, pred_b, metric: str = "macro_f1", n_boot
     return float(d.mean()), float(lo), float(hi)
 
 
+# --- grouped (cluster) resampling --------------------------------------------------
+# Several answers share one question (val/test: 30 questions x ~8 answers), so the
+# examples are not independent. These variants resample whole groups (questions) with
+# replacement, as many draws as there are groups, and weight every example by the number
+# of times its group was drawn. With one example per group, in example order, they draw
+# exactly the same resamples as the example-level functions above (same seed) and return
+# the same intervals; with duplicated examples inside a group they equal the example-level
+# interval of the de-duplicated data. Existing functions and defaults are unchanged.
+
+def group_codes(groups) -> tuple:
+    """(codes, n_groups): every example's group as an int 0..G-1, numbered in order of first
+    appearance. Any hashable group labels work (question ids, paper titles, ...)."""
+    groups = list(groups)
+    if not groups:
+        raise ValueError("empty groups")
+    seen = {}
+    codes = np.fromiter((seen.setdefault(g, len(seen)) for g in groups), dtype=int, count=len(groups))
+    return codes, len(seen)
+
+
+def group_weights(groups, n_boot: int, seed: int) -> np.ndarray:
+    """(n_boot, n_examples) int weights of a cluster bootstrap: row b draws the groups with
+    replacement (G draws from numpy.random.default_rng(seed)) and gives each example the
+    number of times its group was drawn."""
+    if n_boot < 1:
+        raise ValueError(f"n_boot must be >= 1, got {n_boot}")
+    codes, n_groups = group_codes(groups)
+    draws = np.random.default_rng(seed).integers(0, n_groups, size=(n_boot, n_groups))
+    counts = np.zeros((n_boot, n_groups), dtype=np.int64)
+    np.add.at(counts, (np.repeat(np.arange(n_boot), n_groups), draws.ravel()), 1)
+    return counts[:, codes]
+
+
+def _check_groups(gold, groups) -> list:
+    groups = list(groups)
+    if len(groups) != len(list(gold)):
+        raise ValueError(f"groups and gold differ in length: {len(groups)} vs {len(list(gold))}")
+    return groups
+
+
+def _wboot(g: np.ndarray, p: np.ndarray, w: np.ndarray, metric: str) -> np.ndarray:
+    """`metric` for every weight row (weighted confusion counts)."""
+    def tot(mask):
+        return w @ mask.astype(np.int64)
+    return _from_counts(tot(g & p), tot(~g & p), tot(~g & ~p), tot(g & ~p))[metric]
+
+
+def bootstrap_ci_grouped(gold, pred, groups, metric: str = "macro_f1", n_boot: int = 2000,
+                         seed: int = 0) -> tuple:
+    """(lo, hi): 95 % percentile interval of `metric` over cluster resamples of `groups`."""
+    _check_metric(metric)
+    groups = _check_groups(gold, groups)
+    g, p = _as_arrays(gold, pred)
+    lo, hi = np.percentile(_wboot(g, p, group_weights(groups, n_boot, seed), metric), [2.5, 97.5])
+    return float(lo), float(hi)
+
+
+def bootstrap_ci_mean_grouped(gold, preds, groups, metric: str = "macro_f1", n_boot: int = 2000,
+                              seed: int = 0) -> tuple:
+    """bootstrap_ci_mean with cluster resamples: each resample of groups is applied to every
+    prediction list (a system's repeats) and contributes the mean of their scores."""
+    _check_metric(metric)
+    preds = list(preds)
+    if not preds:
+        raise ValueError("bootstrap_ci_mean_grouped needs at least one prediction list")
+    groups = _check_groups(gold, groups)
+    arrays = [_as_arrays(gold, p) for p in preds]
+    g = arrays[0][0]
+    w = group_weights(groups, n_boot, seed)
+    stat = np.mean([_wboot(g, p, w, metric) for _, p in arrays], axis=0)
+    lo, hi = np.percentile(stat, [2.5, 97.5])
+    return float(lo), float(hi)
+
+
+def paired_bootstrap_diff_grouped(gold, pred_a, pred_b, groups, metric: str = "macro_f1",
+                                  n_boot: int = 2000, seed: int = 0) -> tuple:
+    """(mean_diff, lo, hi) of metric(a) - metric(b) over cluster resamples applied to both."""
+    _check_metric(metric)
+    groups = _check_groups(gold, groups)
+    g, a = _as_arrays(gold, pred_a)
+    _, b = _as_arrays(gold, pred_b)
+    w = group_weights(groups, n_boot, seed)
+    d = _wboot(g, a, w, metric) - _wboot(g, b, w, metric)
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    return float(d.mean()), float(lo), float(hi)
+
+
 def mcnemar(gold, pred_a, pred_b) -> tuple:
     """(b, c, p): b = examples A gets right and B gets wrong, c = the reverse,
     and p is the exact (binomial) McNemar p-value from statsmodels."""

@@ -1,0 +1,7 @@
+lang,split,n_items,n_questions,n_papers,answers_per_question_mean,answers_per_question_min,answers_per_question_max,n_generators,generators,n_y_factuality,n_y_fluency
+english,train,108,38,38,2.8421,1,8,2,lmsys/vicuna-7b-v1.5=42; meta-llama/Meta-Llama-3-8B-Instruct=66,92,16
+english,validation,240,30,30,8.0000,7,9,2,lmsys/vicuna-7b-v1.5=121; meta-llama/Meta-Llama-3-8B-Instruct=119,191,54
+english,test,240,30,30,8.0000,8,8,2,lmsys/vicuna-7b-v1.5=120; meta-llama/Meta-Llama-3-8B-Instruct=120,210,44
+spanish,train,180,40,38,4.5000,1,8,2,Iker/Llama-3-Instruct-Neurona-8b-v2=100; meta-llama/Meta-Llama-3-8B-Instruct=80,132,36
+spanish,validation,240,30,30,8.0000,8,8,2,Iker/Llama-3-Instruct-Neurona-8b-v2=120; meta-llama/Meta-Llama-3-8B-Instruct=120,181,114
+spanish,test,240,30,30,8.0000,8,8,2,Iker/Llama-3-Instruct-Neurona-8b-v2=120; meta-llama/Meta-Llama-3-8B-Instruct=120,161,35

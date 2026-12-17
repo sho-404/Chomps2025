@@ -1,0 +1,111 @@
+table,lang,track,split,row,n_repeats,members
+factuality_main,english,,validation,single,5,"gpt-5-mini[pseudo_rag,judge,tdefault]"
+factuality_main,english,,validation,council_ftfmt,5,"gpt-5-mini[pseudo_rag,judge,tdefault] + ft-fact-en-mini[pseudo_rag,ft,tdefault] + ft-fact-en-nano[pseudo_rag,ft,tdefault]"
+factuality_main,english,,validation,meta-original-none,1,"meta-original-none(gpt-5-mini[pseudo_rag,judge,tdefault] + ft-fact-en-mini[pseudo_rag,judge,tdefault] + ft-fact-en-nano[pseudo_rag,judge,tdefault])"
+factuality_main,english,,test,single,5,"gpt-5-mini[pseudo_rag,judge,tdefault]"
+factuality_main,english,,test,council_ftfmt,5,"gpt-5-mini[pseudo_rag,judge,tdefault] + ft-fact-en-mini[pseudo_rag,ft,tdefault] + ft-fact-en-nano[pseudo_rag,ft,tdefault]"
+factuality_main,english,,test,meta-original-none,1,"meta-original-none(gpt-5-mini[pseudo_rag,judge,tdefault] + ft-fact-en-mini[pseudo_rag,judge,tdefault] + ft-fact-en-nano[pseudo_rag,judge,tdefault])"
+factuality_main,spanish,,validation,single,5,"gpt-5-mini[pseudo_rag,judge,tdefault]"
+factuality_main,spanish,,validation,council_ftfmt,5,"gpt-5-mini[pseudo_rag,judge,tdefault] + ft-fact-es-mini[pseudo_rag,ft,tdefault] + ft-fact-es-nano[pseudo_rag,ft,tdefault]"
+factuality_main,spanish,,validation,meta-original-none,1,"meta-original-none(gpt-5-mini[pseudo_rag,judge,tdefault] + ft-fact-es-mini[pseudo_rag,judge,tdefault] + ft-fact-es-nano[pseudo_rag,judge,tdefault])"
+factuality_main,spanish,,test,single,5,"gpt-5-mini[pseudo_rag,judge,tdefault]"
+factuality_main,spanish,,test,council_ftfmt,5,"gpt-5-mini[pseudo_rag,judge,tdefault] + ft-fact-es-mini[pseudo_rag,ft,tdefault] + ft-fact-es-nano[pseudo_rag,ft,tdefault]"
+factuality_main,spanish,,test,meta-original-none,1,"meta-original-none(gpt-5-mini[pseudo_rag,judge,tdefault] + ft-fact-es-mini[pseudo_rag,judge,tdefault] + ft-fact-es-nano[pseudo_rag,judge,tdefault])"
+fluency_main,english,,validation,single,5,"gpt-5-mini[none,judge,tdefault]"
+fluency_main,english,,validation,council,5,"gpt-5-mini[none,judge,tdefault] + ft-fact-en-mini[none,judge,tdefault] + ft-fact-en-nano[none,judge,tdefault]"
+fluency_main,english,,validation,council_fluft,5,"gpt-5-mini[none,judge,tdefault] + ft-flu-en-mini[none,judge,tdefault] + ft-flu-en-nano[none,judge,tdefault]"
+fluency_main,english,,validation,meta-original-balanced-logits-fluft,1,"meta-original-balanced-logits-fluft(gpt-5-mini[none,judge,tdefault] + ft-flu-en-mini[none,judge,tdefault] + ft-flu-en-nano[none,judge,tdefault])"
+fluency_main,english,,test,single,5,"gpt-5-mini[none,judge,tdefault]"
+fluency_main,english,,test,council,5,"gpt-5-mini[none,judge,tdefault] + ft-fact-en-mini[none,judge,tdefault] + ft-fact-en-nano[none,judge,tdefault]"
+fluency_main,english,,test,council_fluft,5,"gpt-5-mini[none,judge,tdefault] + ft-flu-en-mini[none,judge,tdefault] + ft-flu-en-nano[none,judge,tdefault]"
+fluency_main,english,,test,meta-original-balanced-logits-fluft,1,"meta-original-balanced-logits-fluft(gpt-5-mini[none,judge,tdefault] + ft-flu-en-mini[none,judge,tdefault] + ft-flu-en-nano[none,judge,tdefault])"
+fluency_main,spanish,,validation,single,5,"gpt-5-mini[none,judge,tdefault]"
+fluency_main,spanish,,validation,council,5,"gpt-5-mini[none,judge,tdefault] + ft-fact-es-mini[none,judge,tdefault] + ft-fact-es-nano[none,judge,tdefault]"
+fluency_main,spanish,,validation,council_fluft,5,"gpt-5-mini[none,judge,tdefault] + ft-flu-es-mini[none,judge,tdefault] + ft-flu-es-nano[none,judge,tdefault]"
+fluency_main,spanish,,validation,meta-original-balanced-logits-fluft,1,"meta-original-balanced-logits-fluft(gpt-5-mini[none,judge,tdefault] + ft-flu-es-mini[none,judge,tdefault] + ft-flu-es-nano[none,judge,tdefault])"
+fluency_main,spanish,,test,single,5,"gpt-5-mini[none,judge,tdefault]"
+fluency_main,spanish,,test,council,5,"gpt-5-mini[none,judge,tdefault] + ft-fact-es-mini[none,judge,tdefault] + ft-fact-es-nano[none,judge,tdefault]"
+fluency_main,spanish,,test,council_fluft,5,"gpt-5-mini[none,judge,tdefault] + ft-flu-es-mini[none,judge,tdefault] + ft-flu-es-nano[none,judge,tdefault]"
+fluency_main,spanish,,test,meta-original-balanced-logits-fluft,1,"meta-original-balanced-logits-fluft(gpt-5-mini[none,judge,tdefault] + ft-flu-es-mini[none,judge,tdefault] + ft-flu-es-nano[none,judge,tdefault])"
+retrieval_ablation,english,,test,pseudo_rag,5,
+retrieval_ablation,english,,test,bm25_k3,5,
+retrieval_ablation,english,,test,dense_k5,3,
+retrieval_ablation,english,,test,full,5,
+retrieval_ablation,english,,test,none,5,
+retrieval_ablation,spanish,,test,pseudo_rag,5,
+retrieval_ablation,spanish,,test,bm25_k3,5,
+retrieval_ablation,spanish,,test,dense_k5,3,
+retrieval_ablation,spanish,,test,full,5,
+retrieval_ablation,spanish,,test,none,5,
+original_rescored,english,factuality,test,approach_1,1,
+original_rescored,english,factuality,test,approach_2,1,
+original_rescored,english,factuality,test,approach_3,1,
+original_rescored,english,fluency,test,approach_1,1,
+original_rescored,english,fluency,test,approach_2,1,
+original_rescored,english,fluency,test,approach_3,1,
+original_rescored,spanish,factuality,test,approach_1,1,
+original_rescored,spanish,factuality,test,approach_2,1,
+original_rescored,spanish,factuality,test,approach_3,1,
+original_rescored,spanish,fluency,test,approach_1,1,
+original_rescored,spanish,fluency,test,approach_2,1,
+original_rescored,spanish,fluency,test,approach_3,1,
+store,english,factuality,test,"ft-fact-en-mini[pseudo_rag,judge,tdefault]",5,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-mini__judge__tdefault.jsonl
+store,english,factuality,test,"ft-fact-en-mini[pseudo_rag,judge,t0]",3,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-mini__judge__t0.jsonl
+store,english,factuality,test,"ft-fact-en-mini[pseudo_rag,judge,t1.0]",5,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-mini__judge__t1.0.jsonl
+store,english,factuality,test,"ft-fact-en-mini[pseudo_rag,ft,tdefault]",5,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-mini__ft__tdefault.jsonl
+store,english,factuality,test,"ft-fact-en-mini[pseudo_rag,ft,t0]",3,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-mini__ft__t0.jsonl
+store,english,factuality,test,"ft-fact-en-mini[pseudo_rag,ft,t1.0]",5,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-mini__ft__t1.0.jsonl
+store,english,factuality,test,"ft-fact-en-nano[pseudo_rag,judge,tdefault]",5,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-nano__judge__tdefault.jsonl
+store,english,factuality,test,"ft-fact-en-nano[pseudo_rag,judge,t0]",3,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-nano__judge__t0.jsonl
+store,english,factuality,test,"ft-fact-en-nano[pseudo_rag,judge,t1.0]",5,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-nano__judge__t1.0.jsonl
+store,english,factuality,test,"ft-fact-en-nano[pseudo_rag,ft,tdefault]",5,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-nano__ft__tdefault.jsonl
+store,english,factuality,test,"ft-fact-en-nano[pseudo_rag,ft,t0]",3,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-nano__ft__t0.jsonl
+store,english,factuality,test,"ft-fact-en-nano[pseudo_rag,ft,t1.0]",5,results/votes/english/factuality/test/pseudo_rag__ft-fact-en-nano__ft__t1.0.jsonl
+store,english,fluency,test,"ft-flu-en-mini[none,judge,tdefault]",5,results/votes/english/fluency/test/none__ft-flu-en-mini__judge__tdefault.jsonl
+store,english,fluency,test,"ft-flu-en-mini[none,judge,t0]",3,results/votes/english/fluency/test/none__ft-flu-en-mini__judge__t0.jsonl
+store,english,fluency,test,"ft-flu-en-mini[none,judge,t1.0]",5,results/votes/english/fluency/test/none__ft-flu-en-mini__judge__t1.0.jsonl
+store,english,fluency,test,"ft-flu-en-mini[none,ft,tdefault]",5,results/votes/english/fluency/test/none__ft-flu-en-mini__ft__tdefault.jsonl
+store,english,fluency,test,"ft-flu-en-mini[none,ft,t0]",3,results/votes/english/fluency/test/none__ft-flu-en-mini__ft__t0.jsonl
+store,english,fluency,test,"ft-flu-en-mini[none,ft,t1.0]",5,results/votes/english/fluency/test/none__ft-flu-en-mini__ft__t1.0.jsonl
+store,english,fluency,test,"ft-flu-en-nano[none,judge,tdefault]",5,results/votes/english/fluency/test/none__ft-flu-en-nano__judge__tdefault.jsonl
+store,english,fluency,test,"ft-flu-en-nano[none,judge,t0]",3,results/votes/english/fluency/test/none__ft-flu-en-nano__judge__t0.jsonl
+store,english,fluency,test,"ft-flu-en-nano[none,judge,t1.0]",5,results/votes/english/fluency/test/none__ft-flu-en-nano__judge__t1.0.jsonl
+store,english,fluency,test,"ft-flu-en-nano[none,ft,tdefault]",5,results/votes/english/fluency/test/none__ft-flu-en-nano__ft__tdefault.jsonl
+store,english,fluency,test,"ft-flu-en-nano[none,ft,t0]",3,results/votes/english/fluency/test/none__ft-flu-en-nano__ft__t0.jsonl
+store,english,fluency,test,"ft-flu-en-nano[none,ft,t1.0]",5,results/votes/english/fluency/test/none__ft-flu-en-nano__ft__t1.0.jsonl
+store,english,fluency,test,"ft-fact-en-mini[none,judge,tdefault]",5,results/votes/english/fluency/test/none__ft-fact-en-mini__judge__tdefault.jsonl
+store,english,fluency,test,"ft-fact-en-mini[none,judge,t0]",3,results/votes/english/fluency/test/none__ft-fact-en-mini__judge__t0.jsonl
+store,english,fluency,test,"ft-fact-en-mini[none,judge,t1.0]",5,results/votes/english/fluency/test/none__ft-fact-en-mini__judge__t1.0.jsonl
+store,english,fluency,test,"ft-fact-en-nano[none,judge,tdefault]",5,results/votes/english/fluency/test/none__ft-fact-en-nano__judge__tdefault.jsonl
+store,english,fluency,test,"ft-fact-en-nano[none,judge,t0]",3,results/votes/english/fluency/test/none__ft-fact-en-nano__judge__t0.jsonl
+store,english,fluency,test,"ft-fact-en-nano[none,judge,t1.0]",5,results/votes/english/fluency/test/none__ft-fact-en-nano__judge__t1.0.jsonl
+store,spanish,factuality,test,"ft-fact-es-mini[pseudo_rag,judge,tdefault]",5,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-mini__judge__tdefault.jsonl
+store,spanish,factuality,test,"ft-fact-es-mini[pseudo_rag,judge,t0]",3,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-mini__judge__t0.jsonl
+store,spanish,factuality,test,"ft-fact-es-mini[pseudo_rag,judge,t1.0]",5,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-mini__judge__t1.0.jsonl
+store,spanish,factuality,test,"ft-fact-es-mini[pseudo_rag,ft,tdefault]",5,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-mini__ft__tdefault.jsonl
+store,spanish,factuality,test,"ft-fact-es-mini[pseudo_rag,ft,t0]",3,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-mini__ft__t0.jsonl
+store,spanish,factuality,test,"ft-fact-es-mini[pseudo_rag,ft,t1.0]",5,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-mini__ft__t1.0.jsonl
+store,spanish,factuality,test,"ft-fact-es-nano[pseudo_rag,judge,tdefault]",5,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-nano__judge__tdefault.jsonl
+store,spanish,factuality,test,"ft-fact-es-nano[pseudo_rag,judge,t0]",3,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-nano__judge__t0.jsonl
+store,spanish,factuality,test,"ft-fact-es-nano[pseudo_rag,judge,t1.0]",5,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-nano__judge__t1.0.jsonl
+store,spanish,factuality,test,"ft-fact-es-nano[pseudo_rag,ft,tdefault]",5,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-nano__ft__tdefault.jsonl
+store,spanish,factuality,test,"ft-fact-es-nano[pseudo_rag,ft,t0]",3,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-nano__ft__t0.jsonl
+store,spanish,factuality,test,"ft-fact-es-nano[pseudo_rag,ft,t1.0]",5,results/votes/spanish/factuality/test/pseudo_rag__ft-fact-es-nano__ft__t1.0.jsonl
+store,spanish,fluency,test,"ft-flu-es-mini[none,judge,tdefault]",5,results/votes/spanish/fluency/test/none__ft-flu-es-mini__judge__tdefault.jsonl
+store,spanish,fluency,test,"ft-flu-es-mini[none,judge,t0]",3,results/votes/spanish/fluency/test/none__ft-flu-es-mini__judge__t0.jsonl
+store,spanish,fluency,test,"ft-flu-es-mini[none,judge,t1.0]",5,results/votes/spanish/fluency/test/none__ft-flu-es-mini__judge__t1.0.jsonl
+store,spanish,fluency,test,"ft-flu-es-mini[none,ft,tdefault]",5,results/votes/spanish/fluency/test/none__ft-flu-es-mini__ft__tdefault.jsonl
+store,spanish,fluency,test,"ft-flu-es-mini[none,ft,t0]",3,results/votes/spanish/fluency/test/none__ft-flu-es-mini__ft__t0.jsonl
+store,spanish,fluency,test,"ft-flu-es-mini[none,ft,t1.0]",5,results/votes/spanish/fluency/test/none__ft-flu-es-mini__ft__t1.0.jsonl
+store,spanish,fluency,test,"ft-flu-es-nano[none,judge,tdefault]",5,results/votes/spanish/fluency/test/none__ft-flu-es-nano__judge__tdefault.jsonl
+store,spanish,fluency,test,"ft-flu-es-nano[none,judge,t0]",3,results/votes/spanish/fluency/test/none__ft-flu-es-nano__judge__t0.jsonl
+store,spanish,fluency,test,"ft-flu-es-nano[none,judge,t1.0]",5,results/votes/spanish/fluency/test/none__ft-flu-es-nano__judge__t1.0.jsonl
+store,spanish,fluency,test,"ft-flu-es-nano[none,ft,tdefault]",5,results/votes/spanish/fluency/test/none__ft-flu-es-nano__ft__tdefault.jsonl
+store,spanish,fluency,test,"ft-flu-es-nano[none,ft,t0]",3,results/votes/spanish/fluency/test/none__ft-flu-es-nano__ft__t0.jsonl
+store,spanish,fluency,test,"ft-flu-es-nano[none,ft,t1.0]",5,results/votes/spanish/fluency/test/none__ft-flu-es-nano__ft__t1.0.jsonl
+store,spanish,fluency,test,"ft-fact-es-mini[none,judge,tdefault]",5,results/votes/spanish/fluency/test/none__ft-fact-es-mini__judge__tdefault.jsonl
+store,spanish,fluency,test,"ft-fact-es-mini[none,judge,t0]",3,results/votes/spanish/fluency/test/none__ft-fact-es-mini__judge__t0.jsonl
+store,spanish,fluency,test,"ft-fact-es-mini[none,judge,t1.0]",5,results/votes/spanish/fluency/test/none__ft-fact-es-mini__judge__t1.0.jsonl
+store,spanish,fluency,test,"ft-fact-es-nano[none,judge,tdefault]",5,results/votes/spanish/fluency/test/none__ft-fact-es-nano__judge__tdefault.jsonl
+store,spanish,fluency,test,"ft-fact-es-nano[none,judge,t0]",3,results/votes/spanish/fluency/test/none__ft-fact-es-nano__judge__t0.jsonl
+store,spanish,fluency,test,"ft-fact-es-nano[none,judge,t1.0]",5,results/votes/spanish/fluency/test/none__ft-fact-es-nano__judge__t1.0.jsonl

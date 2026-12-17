@@ -45,3 +45,55 @@ the chomps/ package and is reproducible with:
 Design contract: chomps/DESIGN.md. Every LLM call is cached in ../cache/llm_cache.sqlite,
 so re-running any command after a crash costs nothing. Fine-tuning jobs and their
 deployments are logged in finetuning/jobs.jsonl.
+
+=====================================================================
+Second revision (December 2026, Access-2026-56293) — offline only
+=====================================================================
+Nothing in this round calls an API; every number is recomputed from the stored votes,
+contexts, grades and cost records.
+
+  ../.venv/bin/python -m chomps.reanalysis                     # about 30 s
+  ../.venv/bin/python -m chomps.error_attribution --direction-only
+  ../.venv/bin/python -m chomps.compact_tables [--mark resub]   # manuscript tables -> ../paper/tables/
+
+chomps.reanalysis writes NEW files to code/results/tables/ (it refuses to overwrite any
+table the manuscript cites in ../results/tables/):
+  split_structure.csv, split_overlap.csv   items, questions, papers, answers per question and
+                                           generating models per split; question and paper
+                                           overlap between splits
+  dataset_manifest.csv                     SHA-256, size and line count of every CHOMPS data and
+                                           label file, prediction file, context store and
+                                           fine-tuning file: the version identifiers of the data
+  ci_grouped.csv, significance_grouped.csv every macro-F1 cell of the manuscript tables and every
+                                           paired comparison, with the example-level and the
+                                           question-level (grouped) bootstrap CI side by side
+  meta_cv_grouped.csv, meta_coef_grouped.csv
+                                           meta-learner CV with folds grouped by question, and
+                                           coefficients with a question-level bootstrap
+  logits_by_generator.csv, logits_auc_grouped.csv, logits_logo.csv, logits_threshold.csv
+                                           token-logit distribution, AUC per generator,
+                                           leave-one-generator-out, threshold sensitivity
+  pipeline_cost.csv                        end-to-end cost and latency per scenario (one judgment
+                                           per question, shared extraction, council, repeats)
+  caption_runs.csv                         runs behind every row of the manuscript tables
+
+Definitions. question_id is the index of the first example with a given (title, question)
+in a split (chomps.retrieval_eval.question_ids). Validation and test hold 30 questions with
+about eight answers each, so answers to one question are not independent:
+  grouped bootstrap  resample questions with replacement (2000 resamples, seed 0) and keep all
+                     answers of each drawn question; 95% percentile interval
+                     (chomps.metrics.bootstrap_ci_grouped, bootstrap_ci_mean_grouped,
+                     paired_bootstrap_diff_grouped)
+  grouped CV         StratifiedGroupKFold by question, 5 folds, random_state 42
+                     (chomps.meta.group_cv_folds)
+
+chomps.error_attribution --direction-only writes code/results/tables/grader_gold_direction.csv:
+on the test split, over the items whose pseudo-RAG span the graders found sufficient, the
+grader verdicts that contradict the gold label, split into answers the annotators accepted
+(gold "no mistake", graded "incorrect") and answers they rejected (gold "mistake", graded
+"correct"). It reads only the stored grades files.
+
+chomps.compact_tables prints the grouped CIs from ci_grouped.csv and, in the retrieval table,
+the cost per judgment and the total when a question is judged once (scenario S1 of
+pipeline_cost.csv). --mark NAME (default resub) wraps every CI cell and every cell added in
+this revision in \NAME{...}, the manuscript's highlight macro; --mark "" writes plain cells.
